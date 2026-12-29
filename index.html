@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Cashmaster Lite" />
+  <title>Cashmaster Lite</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cm-container">
+    <div class="cm-header">
+      <h1>Cashmaster Lite</h1>
+      <button type="button" id="pending_badge" class="cm-pending-badge clean" title="Tap to go to Data tab to export CSV">
+        0 pending export
+      </button>
+    </div>
+
+    <div id="top_profile_banner" class="cm-banner"></div>
+
+    <nav class="cm-tabs" role="tablist">
+      <button type="button" class="cm-tab-btn active" data-tab="main">Main</button>
+      <button type="button" class="cm-tab-btn" data-tab="add">Add money</button>
+      <button type="button" class="cm-tab-btn" data-tab="profiles">Profiles</button>
+      <button type="button" class="cm-tab-btn" data-tab="data">Data</button>
+      <button type="button" class="cm-tab-btn" data-tab="themes">Themes</button>
+    </nav>
+
+    <!-- 1. MAIN TAB -->
+    <section id="tab-main" class="cm-tab-panel active">
+      <div class="cm-card">
+        <div class="cm-field">
+          <label for="exp_amount">Expense</label>
+          <input type="number" id="exp_amount" min="0" step="0.01" inputmode="decimal" placeholder="0.00" />
+        </div>
+
+        <div class="cm-inline-add">
+          <div class="cm-grow">
+            <label for="exp_reason" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Reason</label>
+            <select id="exp_reason"></select>
+          </div>
+          <div class="cm-grow">
+            <input type="text" id="new_reason_main" placeholder="New reason..." />
+          </div>
+          <button type="button" id="add_reason_main" class="cm-btn">Add</button>
+        </div>
+
+        <div class="cm-inline-add">
+          <div class="cm-grow">
+            <label for="exp_location" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Location (sticky)</label>
+            <select id="exp_location"></select>
+          </div>
+          <div class="cm-grow">
+            <input type="text" id="new_location" placeholder="New location..." />
+          </div>
+          <button type="button" id="add_location" class="cm-btn">Add</button>
+        </div>
+
+        <div class="cm-inline-add">
+          <div class="cm-grow">
+            <label for="exp_store" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Store (for this location)</label>
+            <select id="exp_store"></select>
+          </div>
+          <div class="cm-grow">
+            <input type="text" id="new_store" placeholder="New store..." />
+          </div>
+          <button type="button" id="add_store" class="cm-btn">Add</button>
+        </div>
+
+        <div class="cm-field">
+          <label for="exp_notes">Notes (optional)</label>
+          <textarea id="exp_notes" rows="2"></textarea>
+        </div>
+
+        <label class="cm-checkbox-row">
+          <input type="checkbox" id="exp_custom_dt" />
+          <span>Change date &amp; time (e.g. receipt)</span>
+        </label>
+
+        <div id="exp_dt_wrap" class="cm-row-2 cm-field" style="display:none;">
+          <div>
+            <label for="exp_date">Date</label>
+            <input type="date" id="exp_date" />
+          </div>
+          <div>
+            <label for="exp_time">Local Time (HH:MM)</label>
+            <input type="time" id="exp_time" />
+          </div>
+        </div>
+
+        <button type="button" id="save_expense" class="cm-btn cm-btn-primary cm-btn-full">Save Expense</button>
+      </div>
+    </section>
+
+    <!-- 2. ADD MONEY TAB -->
+    <section id="tab-add" class="cm-tab-panel">
+      <div class="cm-card">
+        <div class="cm-field">
+          <label for="add_amount">Added</label>
+          <input type="number" id="add_amount" min="0" step="0.01" inputmode="decimal" placeholder="0.00" />
+        </div>
+
+        <div class="cm-inline-add">
+          <div class="cm-grow">
+            <label for="add_reason" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Reason</label>
+            <select id="add_reason"></select>
+          </div>
+          <div class="cm-grow">
+            <input type="text" id="new_reason_add" placeholder="New reason..." />
+          </div>
+          <button type="button" id="add_reason_add" class="cm-btn">Add</button>
+        </div>
+
+        <div class="cm-field">
+          <label for="add_notes">Notes (optional)</label>
+          <textarea id="add_notes" rows="2"></textarea>
+        </div>
+
+        <label class="cm-checkbox-row">
+          <input type="checkbox" id="add_custom_dt" />
+          <span>Change date &amp; time (e.g. receipt)</span>
+        </label>
+
+        <div id="add_dt_wrap" class="cm-row-2 cm-field" style="display:none;">
+          <div>
+            <label for="add_date">Date</label>
+            <input type="date" id="add_date" />
+          </div>
+          <div>
+            <label for="add_time">Local Time (HH:MM)</label>
+            <input type="time" id="add_time" />
+          </div>
+        </div>
+
+        <button type="button" id="save_money" class="cm-btn cm-btn-primary cm-btn-full">Add Money</button>
+      </div>
+    </section>
+
+    <!-- 3. PROFILES TAB -->
+    <section id="tab-profiles" class="cm-tab-panel">
+      <div class="cm-card">
+        <div class="cm-field">
+          <label for="active_profile_sel">Active profile</label>
+          <select id="active_profile_sel"></select>
+        </div>
+
+        <div class="cm-field">
+          <label for="prof_tz">Timezone (IANA, e.g. Australia/Melbourne)</label>
+          <input type="text" id="prof_tz" placeholder="Asia/Kuala_Lumpur" />
+        </div>
+        <button type="button" id="save_prof_tz" class="cm-btn">Save Timezone</button>
+
+        <hr class="cm-hr" />
+        <h4>Locations in this profile</h4>
+        <div id="profile_locations_ui" class="cm-pill-text"></div>
+
+        <label class="cm-checkbox-row">
+          <input type="checkbox" id="show_archived_locs" />
+          <span>Show archived locations</span>
+        </label>
+        <div id="archived_locations_ui" class="cm-muted"></div>
+
+        <div class="cm-inline-add">
+          <div class="cm-grow">
+            <input type="text" id="prof_new_loc" placeholder="Add location (e.g. Bentley)" />
+          </div>
+          <button type="button" id="prof_add_loc" class="cm-btn">Add</button>
+        </div>
+
+        <div class="cm-inline-add">
+          <div class="cm-grow">
+            <label for="prof_loc_action_sel" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Manage location</label>
+            <select id="prof_loc_action_sel"></select>
+          </div>
+          <button type="button" id="prof_archive_loc" class="cm-btn cm-btn-warning">Archive</button>
+          <button type="button" id="prof_delete_loc" class="cm-btn cm-btn-danger">Delete</button>
+        </div>
+
+        <div id="unarchive_ui" class="cm-inline-add" style="display:none;">
+          <div class="cm-grow">
+            <label for="prof_unarchive_sel" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Unarchive location</label>
+            <select id="prof_unarchive_sel"></select>
+          </div>
+          <button type="button" id="prof_unarchive_loc" class="cm-btn">Unarchive</button>
+        </div>
+
+        <hr class="cm-hr" />
+        <h4>Stores inside selected location</h4>
+        <div class="cm-field">
+          <label for="prof_store_loc_sel">Location</label>
+          <select id="prof_store_loc_sel"></select>
+        </div>
+        <div id="profile_loc_stores_ui" class="cm-pill-text"></div>
+
+        <div class="cm-inline-add">
+          <div class="cm-grow">
+            <input type="text" id="prof_new_store" placeholder="Add store for this location" />
+          </div>
+          <button type="button" id="prof_add_store" class="cm-btn">Add</button>
+        </div>
+
+        <div class="cm-inline-add">
+          <div class="cm-grow">
+            <label for="prof_del_store_sel" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Delete store</label>
+            <select id="prof_del_store_sel"></select>
+          </div>
+          <button type="button" id="prof_delete_store" class="cm-btn cm-btn-danger">Delete</button>
+        </div>
+
+        <hr class="cm-hr" />
+        <h4>Create new profile</h4>
+        <div class="cm-field">
+          <label for="new_prof_name">Profile name</label>
+          <input type="text" id="new_prof_name" placeholder="e.g. Japan Holiday" />
+        </div>
+        <div class="cm-row-2 cm-field">
+          <div>
+            <label for="new_prof_cur">Currency code</label>
+            <input type="text" id="new_prof_cur" value="AUD" />
+          </div>
+          <div>
+            <label for="new_prof_tz">Timezone (IANA)</label>
+            <input type="text" id="new_prof_tz" value="Asia/Tokyo" />
+          </div>
+        </div>
+        <button type="button" id="create_profile" class="cm-btn cm-btn-primary">Create Profile</button>
+      </div>
+    </section>
+
+    <!-- 4. DATA TAB -->
+    <section id="tab-data" class="cm-tab-panel">
+      <div class="cm-card">
+        <div class="cm-field">
+          <label for="spent_period">Spent timeframe</label>
+          <select id="spent_period">
+            <option value="day" selected>Day</option>
+            <option value="week">Week</option>
+            <option value="month">Month</option>
+            <option value="quarter">Quarter</option>
+            <option value="year">Year</option>
+          </select>
+        </div>
+        <div id="data_kpis_2x1" class="cm-kpi-2x1"></div>
+      </div>
+
+      <div class="cm-card">
+        <div class="cm-row-2 cm-field">
+          <div>
+            <label for="graph_interval">Step balance over time by</label>
+            <select id="graph_interval">
+              <option value="hour">Hour</option>
+              <option value="day" selected>Day</option>
+              <option value="week">Week</option>
+              <option value="month">Month</option>
+              <option value="quarter">Quarter</option>
+            </select>
+          </div>
+          <div>
+            <label for="graph_timeframe">Timeframe</label>
+            <select id="graph_timeframe">
+              <option value="all" selected>All time</option>
+              <option value="day">Day</option>
+              <option value="week">Week</option>
+              <option value="month">Month</option>
+              <option value="quarter">Quarter</option>
+              <option value="year">Year</option>
+            </select>
+          </div>
+        </div>
+        <div class="cm-chart-wrap">
+          <canvas id="balance_canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="cm-card">
+        <div id="export_status_bar" class="cm-export-bar">
+          <div>
+            <strong id="export_status_title">All transactions exported</strong>
+            <div id="export_status_sub" class="cm-muted" style="margin:2px 0 0 0;">Ready for RStudio</div>
+          </div>
+          <button type="button" id="export_csv" class="cm-btn cm-btn-primary">Export CSV (UTC)</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <h4 style="margin:0;">Recent entries (active profile)</h4>
+          <button type="button" id="undo_last" class="cm-btn cm-btn-warning">Undo Last Entry</button>
+        </div>
+
+        <div class="cm-table-wrap">
+          <table class="cm-table">
+            <thead>
+              <tr>
+                <th>Local Time</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Reason</th>
+                <th>Location</th>
+                <th>Store</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="recent_tx_body"></tbody>
+          </table>
+        </div>
+
+        <hr class="cm-hr" />
+        <div class="cm-field" style="margin-bottom:0;">
+          <label for="import_csv">Import CSV (merge by id — RStudio compatible)</label>
+          <input type="file" id="import_csv" accept=".csv,text/csv" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THEMES TAB -->
+    <section id="tab-themes" class="cm-tab-panel">
+      <div class="cm-card">
+        <h4>Colours (hex for active profile)</h4>
+        <div class="cm-row-2 cm-field">
+          <div>
+            <label for="hex_bg">Background</label>
+            <div class="cm-color-row">
+              <input type="color" id="pick_bg" class="cm-color-swatch" value="#f4f6f8" />
+              <input type="text" id="hex_bg" value="#f4f6f8" />
+            </div>
+          </div>
+          <div>
+            <label for="hex_card">Cards</label>
+            <div class="cm-color-row">
+              <input type="color" id="pick_card" class="cm-color-swatch" value="#ffffff" />
+              <input type="text" id="hex_card" value="#ffffff" />
+            </div>
+          </div>
+        </div>
+        <div class="cm-row-2 cm-field">
+          <div>
+            <label for="hex_accent">Accents</label>
+            <div class="cm-color-row">
+              <input type="color" id="pick_accent" class="cm-color-swatch" value="#0f766e" />
+              <input type="text" id="hex_accent" value="#0f766e" />
+            </div>
+          </div>
+          <div>
+            <label for="hex_button">Buttons</label>
+            <div class="cm-color-row">
+              <input type="color" id="pick_button" class="cm-color-swatch" value="#0f766e" />
+              <input type="text" id="hex_button" value="#0f766e" />
+            </div>
+          </div>
+        </div>
+        <div class="cm-field">
+          <label for="hex_text">Text</label>
+          <div class="cm-color-row">
+            <input type="color" id="pick_text" class="cm-color-swatch" value="#111827" />
+            <input type="text" id="hex_text" value="#111827" />
+          </div>
+        </div>
+        <div class="cm-btn-group">
+          <button type="button" id="save_profile_theme" class="cm-btn cm-btn-primary">Save Theme for Profile</button>
+          <button type="button" id="set_default_theme" class="cm-btn">Set as Default on Launch</button>
+          <button type="button" id="reset_theme" class="cm-btn">Reset Built-in</button>
+        </div>
+
+        <hr class="cm-hr" />
+        <h4>Profile PNG Artwork</h4>
+        <div class="cm-field">
+          <label for="png_upload">Upload PNG (shown in top banner for active profile)</label>
+          <input type="file" id="png_upload" accept="image/png,.png" />
+        </div>
+        <button type="button" id="clear_png" class="cm-btn">Remove Profile PNG</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="cm_toast" class="cm-toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
